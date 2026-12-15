@@ -66,5 +66,28 @@
     "address": "cfx:acaybd44zg93ew04vyzgmdct0juhjg4vkuj2wcxes6",
     "icon": "https://conflux.stakewithstc.xyz/favicon.ico",
     "website": "https://conflux.stakewithstc.xyz/"
+  },
+  {
+    "name": "kudihub",
+    "address": "cfx:aca6rkkr2mnrhz6fvnec7pd1vu2zf3mnaaw7bahnsd",
+    "link": "https://kudihub.xyz",
+    "image": "https://kudihub.xyz/brand/kudi-hub/kudi-hub-symbol-1024.png"
+  },
+  {
+    "name": "lionrockhub",
+    "address": "cfx:acgvy92s85sct93tks3g1egv66v0mppatashkbug9w",
+    "link": "https://lionrockhub.xyz",
+    "image": "https://lionrockhub.xyz/brand/hk/hk-mark-180.png"
+  },
+  {
+    "name": "caudalHub",
+    "address": "cfx:acbcra8jpk1w5jby2e55vcwah8udpxhdbp4rtcmux4",
+    "link": "https://caudalhub.xyz"
+  },
+  {
+    "name": "slovohub",
+    "address": "cfx:acbvy83g850bua7r62rgpzft7ctz0farz2pshga998",
+    "link": "https://slovohub.xyz",
+    "image": "https://slovohub.xyz/brand/slovo/mark-128.png"
   }
 ]

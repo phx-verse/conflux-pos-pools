@@ -1,5 +1,4 @@
 import React from "react";
-import pools from "../../../../../pools.json";
 
 export interface PaginationProps {
   pageSize: number;
@@ -14,52 +13,49 @@ export function Pagination({
   activePage,
   onPageChange,
 }: PaginationProps) {
-  const poolsInfo = pools;
+  const totalPages = Math.ceil(itemsLength / pageSize) || 1;
 
   return (
-    <div className="flex items-center">
+    <div className="inline-flex items-center gap-1.5">
       <button
         type="button"
-        className="w-full p-4 text-base text-gray-600 bg-white border rounded-l-xl hover:bg-gray-100"
+        disabled={activePage <= 1}
+        onClick={() => onPageChange(Math.max(1, activePage - 1))}
+        className="flex items-center justify-center w-8 h-8 text-sm transition-colors border rounded-lg border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        <svg
-          width="9"
-          fill="currentColor"
-          height="8"
-          className=""
-          viewBox="0 0 1792 1792"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M1427 301l-531 531 531 531q19 19 19 45t-19 45l-166 166q-19 19-45 19t-45-19l-742-742q-19-19-19-45t19-45l742-742q19-19 45-19t45 19l166 166q19 19 19 45t-19 45z"></path>
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
 
-      {[...Array(Math.ceil(itemsLength / pageSize) || 1)].map((_, index) => {
+      {[...Array(totalPages)].map((_, index) => {
+        const page = index + 1;
+        const isCurrent = page === activePage;
         return (
           <button
-            key={index}
+            key={page}
             type="button"
-            disabled={index + 1 === activePage}
-            onClick={() => onPageChange(index + 1)}
-            className="w-full px-4 py-2 text-base text-indigo-500 bg-white border-t border-b hover:bg-gray-100 "
+            disabled={isCurrent}
+            onClick={() => onPageChange(page)}
+            className={`w-8 h-8 text-xs font-mono font-semibold rounded-lg border transition-colors ${
+              isCurrent
+                ? "bg-sky-500 text-white border-sky-500"
+                : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            }`}
           >
-            {index + 1}
+            {page}
           </button>
         );
       })}
+
       <button
         type="button"
-        className="w-full p-4 text-base text-gray-600 bg-white border-t border-b border-l border-r rounded-r-xl hover:bg-gray-100"
+        disabled={activePage >= totalPages}
+        onClick={() => onPageChange(Math.min(totalPages, activePage + 1))}
+        className="flex items-center justify-center w-8 h-8 text-sm transition-colors border rounded-lg border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        <svg
-          width="9"
-          fill="currentColor"
-          height="8"
-          className=""
-          viewBox="0 0 1792 1792"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M1363 877l-742 742q-19 19-45 19t-45-19l-166-166q-19-19-19-45t19-45l531-531-531-531q-19-19-19-45t19-45l166-166q19-19 45-19t45 19l742 742q19 19 19 45t-19 45z"></path>
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
         </svg>
       </button>
     </div>

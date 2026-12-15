@@ -5,7 +5,11 @@ import { ThemeProvider } from "next-themes";
 
 const App: FC<AppProps> = ({ Component, pageProps }: AppProps) => {
   return (
-    <ThemeProvider enableSystem={false} attribute="class">
+    <ThemeProvider
+      enableSystem={false}
+      defaultTheme="dark"
+      attribute="class"
+    >
       <Component {...pageProps} />
     </ThemeProvider>
   );

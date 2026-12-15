@@ -10,12 +10,24 @@ interface Props {
 
 const AppLayout = ({ title, desc, children }: Props) => {
   return (
-    <div className="flex flex-col min-h-screen font-sans antialiased text-gray-600 bg-gray-100 dark:bg-gray-900">
+    <div className="relative flex flex-col min-h-screen font-sans antialiased theme-text-primary">
+      {/* Tech grid + Quantum Violet ambient glow */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none bg-tech-grid"
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 h-[480px] pointer-events-none bg-ambient-glow"
+      />
+
       <Meta pageTitle={title} description={desc} />
       <AppHeader />
-      <main className="w-full min-h-screen mx-auto my-4 max-w-7xl">
+
+      <main className="relative z-10 flex-1 w-full px-4 py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
         {children}
       </main>
+
       <Footer />
     </div>
   );
